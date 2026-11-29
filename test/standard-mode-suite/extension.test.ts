@@ -228,6 +228,34 @@ suite('Java Language Extension - Standard', () => {
 		}
 	});
 
+	test('should keep one copy of a java extension that several extensions contribute', () => {
+		const serverPluginsDir = fs.mkdtempSync(path.join(os.tmpdir(), 'server-plugins-'));
+		try {
+			const fakeExtension = (id: string, javaExtensions: string[]) => ({
+				id,
+				extensionUri: null,
+				extensionPath: path.join(serverPluginsDir, id),
+				isActive: true,
+				packageJSON: {
+					contributes: { javaExtensions }
+				},
+				exports: '',
+				activate: null,
+				extensionKind: vscode.ExtensionKind.Workspace
+			});
+			const first = fakeExtension('first', ['./server/com.example.shared_1.0.0.jar']);
+			const second = fakeExtension('second', ['./server/com.example.shared_1.0.0.jar', './server/com.example.own_1.0.0.jar']);
+
+			const result = plugin.collectJavaExtensions([first, second], serverPluginsDir);
+			assert.deepStrictEqual(result, [
+				path.join(serverPluginsDir, 'first', 'server', 'com.example.shared_1.0.0.jar'),
+				path.join(serverPluginsDir, 'second', 'server', 'com.example.own_1.0.0.jar')
+			]);
+		} finally {
+			fs.rmSync(serverPluginsDir, { recursive: true, force: true });
+		}
+	});
+
 	test('should parse Java version', () => {
 		// Test boundaries
 		assert.equal(requirements.parseMajorVersion(null), 0);

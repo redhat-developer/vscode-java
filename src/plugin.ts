@@ -58,12 +58,16 @@ function getShortcutsRegistration(extension: vscode.Extension<any>): Array<IJava
  *
  * A contributed jar is left out when the server's `plugins` folder already has a jar with the
  * same file name. p2 names jars `<symbolicName>_<version>.jar`, so that is the same bundle at the
- * same version, and installing it again fails with "A bundle is already installed".
+ * same version, and installing it again fails with "A bundle is already installed". For the same
+ * reason, when several extensions contribute a jar with the same file name, only the first one's
+ * is kept.
  */
 export function collectJavaExtensions(extensions: readonly vscode.Extension<any>[], serverPluginsDir: string = path.join(getServerHome(), 'plugins')): string[] {
 	const result = [];
 	if (extensions && extensions.length) {
 		const serverJars = listJars(serverPluginsDir);
+		// The extension each collected jar's file name came from.
+		const contributors = new Map<string, string>();
 		for (const extension of extensions) {
 			const contributesSection = extension.packageJSON['contributes'];
 			if (contributesSection) {
@@ -71,13 +75,10 @@ export function collectJavaExtensions(extensions: readonly vscode.Extension<any>
 				if (Array.isArray(javaExtensions) && javaExtensions.length) {
 					for (const javaExtensionPath of javaExtensions) {
 						const bundlePath = path.resolve(extension.extensionPath, javaExtensionPath);
-						if (serverJars.has(path.basename(bundlePath))) {
-							if (!loggedSkippedBundles.has(bundlePath)) {
-								loggedSkippedBundles.add(bundlePath);
-								logger.info(`Skipping ${bundlePath} contributed by ${extension.id}: the server already has ${path.basename(bundlePath)}`);
-							}
+						if (isDuplicateBundle(bundlePath, extension.id, serverJars, contributors)) {
 							continue;
 						}
+						contributors.set(path.basename(bundlePath), extension.id);
 						result.push(bundlePath);
 					}
 				}
@@ -87,6 +88,28 @@ export function collectJavaExtensions(extensions: readonly vscode.Extension<any>
 	// Make a copy of extensions:
 	existingExtensions = result.slice();
 	return result;
+}
+
+/**
+ * Whether the server or an earlier extension (`contributors`: file name to extension ID) already
+ * has a jar with this bundle's file name. Each skipped path is logged once per session, naming the
+ * server or the extension whose copy is used; that copy itself isn't logged.
+ */
+function isDuplicateBundle(bundlePath: string, extensionId: string, serverJars: Set<string>, contributors: Map<string, string>): boolean {
+	const fileName = path.basename(bundlePath);
+	let reason: string;
+	if (serverJars.has(fileName)) {
+		reason = `the server already has ${fileName}`;
+	} else if (contributors.has(fileName)) {
+		reason = `${contributors.get(fileName)} already contributes ${fileName}`;
+	} else {
+		return false;
+	}
+	if (!loggedSkippedBundles.has(bundlePath)) {
+		loggedSkippedBundles.add(bundlePath);
+		logger.info(`Skipping ${bundlePath} contributed by ${extensionId}: ${reason}`);
+	}
+	return true;
 }
 
 function listJars(folder: string): Set<string> {
