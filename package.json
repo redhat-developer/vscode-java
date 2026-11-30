@@ -24,7 +24,7 @@
     "virtualWorkspaces": false
   },
   "engines": {
-    "vscode": "^1.77.0"
+    "vscode": "^1.106.0"
   },
   "repository": {
     "type": "git",
@@ -2103,7 +2103,7 @@
     "@types/react-dom": "^17.0.11",
     "@types/semver": "^7.3.8",
     "@types/sinon": "^10.0.12",
-    "@types/vscode": "^1.77.0",
+    "@types/vscode": "^1.106.0",
     "@types/vscode-webview": "^1.57.0",
     "@types/winreg": "^1.2.30",
     "@types/winston": "^2.4.4",
