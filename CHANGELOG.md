@@ -1,5 +1,43 @@
 # Change Log
 
+## 1.59.0 (December 3, 2026)
+ * enhancement - Add experimental on-demand project import strategy for Maven and Gradle (only fully import subprojects whose files you've opened). See [#4519](https://github.com/redhat-developer/vscode-java/pull/4519).
+ * enhancement - Content assist in `.jsh` files. See [#4572](https://github.com/redhat-developer/vscode-java/pull/4572).
+ * enhancement - Add per-workspace folder setting to configure the project name of imported Maven projects. See [#4552](https://github.com/redhat-developer/vscode-java/issues/4552), [#4568](https://github.com/redhat-developer/vscode-java/issues/4568).
+ * enhancement - Add confirmation support for "Inline" refactorings. See [#4425](https://github.com/redhat-developer/vscode-java/issues/4425).
+ * enhancement - Handle confirmation responses for all "Move" refactorings. See [#4563](https://github.com/redhat-developer/vscode-java/pull/4563).
+ * enhancement - Organize Imports should automatically add required modules in module-info. See [#1388](https://github.com/redhat-developer/vscode-java/issues/1388).
+ * enhancement - Add "Rename..." to the quick fix menu. See [#1068](https://github.com/redhat-developer/vscode-java/issues/1068).
+ * enhancement - When a quickfix modifies content in a different file, switch to that file. See [#765](https://github.com/redhat-developer/vscode-java/issues/765).
+ * enhancement - Add a command to generate a discoverable formatter settings file. See [#4579](https://github.com/redhat-developer/vscode-java/pull/4579).
+ * enhancement - Add syntax highlighting for text blocks with `//language=java` comments. See [#4578](https://github.com/redhat-developer/vscode-java/pull/4578).
+ * enhancement - For on-demand project import, go-to-definition should trigger project import. See [JLS#3919](https://github.com/eclipse-jdtls/eclipse.jdt.ls/pull/3919).
+ * enhancement - Fix project name collisions when importing Maven projects with duplicate artifact IDs by adding the group id to the project name by default. See [JLS#3987](https://github.com/eclipse-jdtls/eclipse.jdt.ls/pull/3987).
+ * enhancement - Implement quick fix to configure problem severity (ignore) at the project level. See [JLS#3969](https://github.com/eclipse-jdtls/eclipse.jdt.ls/issues/3969).
+ * enhancement - Add snippets for Java 25+ features: `IO.println`, `IO.print` & `void main()`. See [JLS#3939](https://github.com/eclipse-jdtls/eclipse.jdt.ls/pull/3939).
+ * enhancement - Various small completion performance improvements. See [JLS#3737](https://github.com/eclipse-jdtls/eclipse.jdt.ls/pull/3737).
+ * bug fix - Bundle a patched Lombok to address changes in constructor body logic. See [#4558](https://github.com/redhat-developer/vscode-java/issues/4558).
+ * bug fix - When processing extensions to vscode-java, skip over bundles that have already been contributed by vscode-java itself or by other extensions. See [#4580](https://github.com/redhat-developer/vscode-java/issues/4580).
+ * bug fix - Remove redundant Type Hierarchy. See [#4560](https://github.com/redhat-developer/vscode-java/issues/4560).
+ * bug fix - Remove the experimental javac mode. See [#4546](https://github.com/redhat-developer/vscode-java/issues/4546).
+ * bug fix - Fix regression where the new-file template failed when `java.templates.typeComment` was set. See [#4539](https://github.com/redhat-developer/vscode-java/issues/4539).
+ * bug fix - Update oldest supported VS Code version to align with languageclient requirements. See [#4516](https://github.com/redhat-developer/vscode-java/issues/4516).
+ * bug fix - Prioritize `JDK_HOME` over lower-priority auto-detected JDK sources. See [#4426](https://github.com/redhat-developer/vscode-java/issues/4426).
+ * bug fix - On macOS, prevent the language server from being shown as "Not Responding" in Activity Monitor by suppressing the startup splash. See [#4292](https://github.com/redhat-developer/vscode-java/issues/4292).
+ * bug fix - Guard against calling `getChildren()` on a nonexistent type root when processing CodeLens. See [#39](https://github.com/redhat-developer/vscode-java/issues/39).
+ * bug fix - Fix grammar and spelling mistakes in the documentation. See [#4413](https://github.com/redhat-developer/vscode-java/pull/4413).
+ * bug fix - Fix out of order/duplicated semantic tokens for a generic class with a bounded type parameter that extends a superclass. See [JLS#3975](https://github.com/eclipse-jdtls/eclipse.jdt.ls/issues/3975).
+ * bug fix - Allow renaming a record's components from its accessor and its constructor. See [JLS#3966](https://github.com/eclipse-jdtls/eclipse.jdt.ls/pull/3966).
+ * bug fix - Don't add trailing space after annotation autocompletion. See [JLS#3961](https://github.com/eclipse-jdtls/eclipse.jdt.ls/issues/3961).
+ * bug fix - Fix Android import with recent AGP versions and require Java 25 in the docs. See [JLS#3951](https://github.com/eclipse-jdtls/eclipse.jdt.ls/pull/3951).
+ * bug fix - Honour the `projectOnly` search scope in incoming call hierarchy. See [JLS#3943](https://github.com/eclipse-jdtls/eclipse.jdt.ls/pull/3943).
+ * bug fix - Fix file watchers to avoid detecting changes to directories called `src` outside the project folder. See [JLS#3911](https://github.com/eclipse-jdtls/eclipse.jdt.ls/issues/3911).
+ * bug fix - Auto-enabled preview features aren't reconciled after a compiler bump, breaking invisible project builds. See [JLS#3832](https://github.com/eclipse-jdtls/eclipse.jdt.ls/issues/3832).
+ * bug fix - Treat empty `java.format.settings.url`/`java.settings.url` as unset. See [JLS#3967](https://github.com/eclipse-jdtls/eclipse.jdt.ls/issues/3967).
+ * bug fix - Fix UNC URI handling and canonical path matching on Windows. See [JLS#4006](https://github.com/eclipse-jdtls/eclipse.jdt.ls/pull/4006).
+ * bug fix - Skip installing contributed bundle when existing same-version bundle cannot be uninstalled. See [JLS#4004](https://github.com/eclipse-jdtls/eclipse.jdt.ls/pull/4004).
+ * build - Publish to extension registries with trusted publishing. See [#4575](https://github.com/redhat-developer/vscode-java/pull/4575).
+
 ## 1.58.0 (October 19, 2026)
  * bug fix - False positive "Flexible Constructor Bodies" errors appear when Lombok is enabled. See [#4521](https://github.com/redhat-developer/vscode-java/issues/4521), [JLS#3930](https://github.com/eclipse-jdtls/eclipse.jdt.ls/issues/3930).
  * bug fix - `src/main/resources` excluded from classpath for Gradle subprojects with generated source directories. See [#4393](https://github.com/redhat-developer/vscode-java/issues/4393).
