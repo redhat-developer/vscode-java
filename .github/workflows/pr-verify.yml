@@ -1,6 +1,10 @@
 name: pr-verify
 
-on: [push, pull_request]
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
 
 jobs:
   pr-verify-job:
