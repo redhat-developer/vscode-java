@@ -1,6 +1,6 @@
 # Change Log
 
-## 1.59.0 (December 3, 2026)
+## 1.59.0 (December 7, 2026)
  * enhancement - Add experimental on-demand project import strategy for Maven and Gradle (only fully import subprojects whose files you've opened). See [#4519](https://github.com/redhat-developer/vscode-java/pull/4519).
  * enhancement - Content assist in `.jsh` files. See [#4572](https://github.com/redhat-developer/vscode-java/pull/4572).
  * enhancement - Add per-workspace folder setting to configure the project name of imported Maven projects. See [#4552](https://github.com/redhat-developer/vscode-java/issues/4552), [#4568](https://github.com/redhat-developer/vscode-java/issues/4568).
@@ -26,6 +26,8 @@
  * bug fix - On macOS, prevent the language server from being shown as "Not Responding" in Activity Monitor by suppressing the startup splash. See [#4292](https://github.com/redhat-developer/vscode-java/issues/4292).
  * bug fix - Guard against calling `getChildren()` on a nonexistent type root when processing CodeLens. See [#39](https://github.com/redhat-developer/vscode-java/issues/39).
  * bug fix - Fix grammar and spelling mistakes in the documentation. See [#4413](https://github.com/redhat-developer/vscode-java/pull/4413).
+ * bug fix - Localize Java navigation and runtime commands in Simplified Chinese. See [#4593](https://github.com/redhat-developer/vscode-java/pull/4593).
+ * bug fix - Complete Traditional localization for Java commands. See [#4594](https://github.com/redhat-developer/vscode-java/pull/4594).
  * bug fix - Fix out of order/duplicated semantic tokens for a generic class with a bounded type parameter that extends a superclass. See [JLS#3975](https://github.com/eclipse-jdtls/eclipse.jdt.ls/issues/3975).
  * bug fix - Allow renaming a record's components from its accessor and its constructor. See [JLS#3966](https://github.com/eclipse-jdtls/eclipse.jdt.ls/pull/3966).
  * bug fix - Don't add trailing space after annotation autocompletion. See [JLS#3961](https://github.com/eclipse-jdtls/eclipse.jdt.ls/issues/3961).
