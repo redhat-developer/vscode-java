@@ -20,6 +20,7 @@
 	"java.project.createModuleInfo.command": "创建 module-info.java",
 	"java.clean.sharedIndexes": "清理共享的索引文件",
 	"java.server.restart": "重启 Java 语言服务器",
+	"java.edit.smartSemicolonDetection": "Java 智能分号检测",
 	"java.action.filesExplorerPasteAction": "将剪贴板文本粘贴到文件中",
 	"java.action.doCleanup": "执行清理操作",
 	"java.change.searchScope": "更改搜索范围",
