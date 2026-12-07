@@ -191,9 +191,9 @@ function openJDKDownload(reject, cause) {
 }
 
 export function getJdkUrl() {
-    let jdkUrl = 'https://developers.redhat.com/products/openjdk/download/?sc_cid=701f2000000RWTnAAO';
+    let jdkUrl = 'https://developers.redhat.com/products/openjdk/download/';
     if (process.platform === 'darwin') {
-        jdkUrl = 'https://adoptopenjdk.net/';
+        jdkUrl = 'https://adoptium.net/';
     }
     return jdkUrl;
 }
