@@ -1,5 +1,7 @@
 #!/usr/bin/env node
 
+//@ts-check
+
 import https from 'https';
 import { createWriteStream } from 'fs';
 import { pipeline } from 'stream';
@@ -49,13 +51,7 @@ function getScriptDir() {
  * @returns {Promise<void>} A promise that resolves when extraction is complete
  */
 async function extractTarGz(tarGzPath, destDir) {
-    return new Promise((resolve, reject) => {
-        fs.createReadStream(tarGzPath)
-            .pipe(zlib.createGunzip())
-            .pipe(tar.extract({ cwd: destDir, strip: 0 }))
-            .on('end', resolve)
-            .on('error', reject);
-    });
+    await tar.extract({ file: tarGzPath, cwd: destDir, strip: 0 });
 }
 
 /**
