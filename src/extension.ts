@@ -10,7 +10,7 @@ import * as semver from 'semver';
 import {
 	CodeAction, CodeActionContext, commands, CompletionItem, ConfigurationTarget, Diagnostic, env, EventEmitter, ExtensionContext, extensions,
 	InputBoxOptions, Location, MarkdownString, RelativePattern,
-	SnippetString, SnippetTextEdit, TextDocument, TextEditorRevealType, UIKind, Uri, version, ViewColumn, window, workspace, WorkspaceConfiguration
+	SnippetString, SnippetTextEdit, TextDocument, TextEditorRevealType, UIKind, Uri, ViewColumn, window, workspace, WorkspaceConfiguration
 } from 'vscode';
 import { CancellationToken, CodeActionParams, CodeActionRequest, CodeActionResolveRequest, Command, CompletionRequest, DidChangeConfigurationNotification, ExecuteCommandParams, ExecuteCommandRequest, LanguageClientOptions, RevealOutputChannelOn, TextEdit as ProtocolTextEdit } from 'vscode-languageclient';
 import { Executable, LanguageClient } from 'vscode-languageclient/node';
@@ -392,9 +392,7 @@ export async function activate(context: ExtensionContext): Promise<ExtensionAPI>
 											client.protocol2CodeConverter.asRange((edit as any).range),
 											new SnippetString(escapeSnippetLiterals(snippetValue))
 										);
-										if (semver.gte(version, '1.98.0')) {
-											snippet["keepWhitespace"] = true;
-										}
+										snippet.keepWhitespace = true;
 										snippetEdits.push(snippet);
 									}
 								}
