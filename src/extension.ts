@@ -389,7 +389,7 @@ export async function activate(context: ExtensionContext): Promise<ExtensionAPI>
 										documentUris.push(Uri.parse(docChange.textDocument.uri).toString());
 										const snippetValue = (edit as any).snippet.value;
 										const snippet = new SnippetTextEdit(
-											client.protocol2CodeConverter.asRange((edit as any).range),
+											client.protocol2CodeConverter.asRange(edit.range),
 											new SnippetString(escapeSnippetLiterals(snippetValue))
 										);
 										snippet.keepWhitespace = true;
