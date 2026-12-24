@@ -1,9 +1,8 @@
-import { CancellationToken, commands, DataTransfer, DocumentPasteEdit as VDocumentPasteEdit, DocumentPasteEditProvider, DocumentPasteProviderMetadata, ExtensionContext, languages, Range, TextDocument, window, DocumentPasteEditContext, ProviderResult, DocumentPasteEdit, version } from "vscode";
+import { CancellationToken, commands, DataTransfer, DocumentPasteEdit as VDocumentPasteEdit, DocumentPasteEditProvider, DocumentPasteProviderMetadata, ExtensionContext, languages, Range, TextDocument, window, DocumentPasteEditContext, ProviderResult, DocumentPasteEdit } from "vscode";
 import { FormattingOptions, Location, WorkspaceEdit as PWorkspaceEdit } from "vscode-languageclient";
 import { LanguageClient } from "vscode-languageclient/node";
 import { Commands } from "./commands";
 import { JAVA_SELECTOR } from "./standardLanguageClient";
-import * as semver from 'semver';
 
 const TEXT_MIMETYPE: string = "text/plain";
 const MIMETYPES: DocumentPasteProviderMetadata = {
@@ -107,11 +106,7 @@ class PasteEditProvider implements DocumentPasteEditProvider {
 					insertText: pasteResponse.insertText,
 					additionalEdit: pasteResponse.additionalEdit ? await this.languageClient.protocol2CodeConverter.asWorkspaceEdit(pasteResponse.additionalEdit) : undefined
 				};
-				if (semver.lt(version, '1.88.0')) {
-					return pasteEdit as DocumentPasteEdit;
-				} else {
-					return [ pasteEdit ] as DocumentPasteEdit[];
-				}
+				return [ pasteEdit ] as DocumentPasteEdit[];
 			}
 		} catch (e) {
 			// Do nothing
