@@ -28,7 +28,7 @@ export async function projectConfigurationUpdate(languageClient: LanguageClient,
 				resources.push(uri);
 			}
 		}
-	} else if ("uri" in uris) {
+	} else if (typeof uris === "object" && "uri" in uris) {
 		resources.push(Uri.parse(uris.uri));
 	}
 
