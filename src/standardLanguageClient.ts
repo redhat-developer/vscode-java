@@ -416,9 +416,15 @@ export class StandardLanguageClient {
 		}));
 
 		context.subscriptions.push(commands.registerCommand(Commands.SHOW_JAVA_REFERENCES, (uri: string, position: LSPosition, locations: LSLocation[]) => {
+			if (!locations) {
+				return;
+			}
 			commands.executeCommand(Commands.SHOW_REFERENCES, Uri.parse(uri), this.languageClient.protocol2CodeConverter.asPosition(position), locations.map(this.languageClient.protocol2CodeConverter.asLocation));
 		}));
 		context.subscriptions.push(commands.registerCommand(Commands.SHOW_JAVA_IMPLEMENTATIONS, (uri: string, position: LSPosition, locations: LSLocation[]) => {
+			if (!locations) {
+				return;
+			}
 			commands.executeCommand(Commands.SHOW_REFERENCES, Uri.parse(uri), this.languageClient.protocol2CodeConverter.asPosition(position), locations.map(this.languageClient.protocol2CodeConverter.asLocation));
 		}));
 
@@ -930,6 +936,9 @@ function decodeBase64(text: string): string {
 }
 
 export function showNoLocationFound(message: string): void {
+	if (!window.activeTextEditor) {
+		return;
+	}
 	commands.executeCommand(
 		Commands.GOTO_LOCATION,
 		window.activeTextEditor.document.uri,

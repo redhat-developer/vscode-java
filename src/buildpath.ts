@@ -23,6 +23,9 @@ export interface ListCommandResult extends Result {
 export function registerCommands(context: ExtensionContext) {
     context.subscriptions.push(commands.registerCommand(Commands.ADD_TO_SOURCEPATH_CMD, async (uri: Uri) => {
         const result = await <any>commands.executeCommand(Commands.EXECUTE_WORKSPACE_COMMAND, Commands.ADD_TO_SOURCEPATH, uri.toString());
+        if (!result) {
+            return;
+        }
         if (result.status) {
             if (result.sourcePaths) {
                 getJavaConfiguration().update('project.sourcePaths', result.sourcePaths, ConfigurationTarget.Workspace);
@@ -35,6 +38,9 @@ export function registerCommands(context: ExtensionContext) {
 
     context.subscriptions.push(commands.registerCommand(Commands.REMOVE_FROM_SOURCEPATH_CMD, async (uri: Uri) => {
         const result = await <any>commands.executeCommand(Commands.EXECUTE_WORKSPACE_COMMAND, Commands.REMOVE_FROM_SOURCEPATH, uri.toString());
+        if (!result) {
+            return;
+        }
         if (result.status) {
             if (result.sourcePaths) {
                 getJavaConfiguration().update('project.sourcePaths', result.sourcePaths, ConfigurationTarget.Workspace);
@@ -47,6 +53,9 @@ export function registerCommands(context: ExtensionContext) {
 
     context.subscriptions.push(commands.registerCommand(Commands.LIST_SOURCEPATHS_CMD, async() => {
         const result: ListCommandResult = await commands.executeCommand<ListCommandResult>(Commands.EXECUTE_WORKSPACE_COMMAND, Commands.LIST_SOURCEPATHS);
+        if (!result) {
+            return;
+        }
         if (result.status) {
             if (!result.data || !result.data.length) {
                 window.showInformationMessage("No Java source directories found in the workspace, please use the command 'Add Folder to Java Source Path' first.");
